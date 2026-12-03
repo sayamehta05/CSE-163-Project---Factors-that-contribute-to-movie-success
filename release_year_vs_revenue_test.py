@@ -1,6 +1,6 @@
 
 import pandas as pd
-import RYvsR
+import release_year_vs_revenue
 
 
 def test_release_date_revenue():
@@ -12,7 +12,7 @@ def test_release_date_revenue():
         "revenue": [1000000, 2000000, 3000000]
     })
 
-    RYvsR.release_date_revenue_graph(movies)
+    release_year_vs_revenue.release_date_revenue_graph(movies)
 
 
 def main():

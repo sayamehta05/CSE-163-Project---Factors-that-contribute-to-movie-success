@@ -1,11 +1,11 @@
 
 import pandas as pd
-import eda
+import runtime_vs_revenue
 
 
 def test_runtime_revenue():
     """Test runtime and revenue data."""
-    movies = eda.load_data()
+    movies = runtime_vs_revenue.load_data()
 
     assert len(movies) > 0
     assert movies["runtime"].notna().all()
