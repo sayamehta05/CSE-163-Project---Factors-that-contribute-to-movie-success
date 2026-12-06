@@ -4,154 +4,161 @@ By Saya Mehta and Camelee Yee
 
 ## About the Project
 
-For our CSE 163 final project, we looked at how different movie
-characteristics relate to worldwide box office revenue. We wanted to see
-if things like budget, runtime, release date, and the lead actor's past
-movies can help explain or predict how much money a movie makes.
-
-Our research questions are:
-
-1. Production budget: Do movies with bigger budgets earn more revenue?
-2. Cast experience: Do movies with a lead actor who had successful
-   earlier movies earn more revenue?
-3. Release timing: Do movies released in certain months or years earn
-   more revenue?
-4. Runtime: Is there a relationship between a movie's length and its
-   revenue?
-
-We used pandas to clean the data and seaborn and matplotlib to make
-graphs. We also trained three models to predict revenue: a baseline that
-always guesses the median revenue, linear regression, and a decision
-tree. We compared them using mean absolute error and R-squared, and
-looked at which features mattered most in the decision tree.
-
-Our challenge goals are Messy Data and Machine Learning. For Messy Data,
-a lot of movies in the dataset have missing values or a budget or revenue
-of 0, so we had to filter those out before doing any analysis. For
-Machine Learning, we built the three prediction models described above.
-
-Keep in mind that these are patterns in past data. They don't prove that
-any one factor causes a movie to make more money.
+For our CSE 163 final project, we looked at whether a movie's budget,
+lead actor's past movies, release month or year, and runtime are related
+to how much money it makes at the worldwide box office. We also trained a
+few models to see how well these factors can predict revenue. Our
+challenge goals are Messy Data and Machine Learning.
 
 ## Datasets
 
-We used The Movies Dataset by Rounak Banik on Kaggle. The data
-originally comes from The Movie Database (TMDB).
-
-Download link:
+We used The Movies Dataset by Rounak Banik on Kaggle:
 https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset
 
-You need a free Kaggle account to download it. The download comes with
-several CSV files, but our code only uses two of them:
+You need a free Kaggle account to download it. The download has several
+CSV files, but our code only uses these two:
 
 - `movies_metadata.csv`
 - `credits.csv`
 
-Put both files in the main project folder, in the same place as the
-Python files. Our code won't find them if they are in a different folder.
-The CSV files are not included in this repository because `credits.csv`
-is too large to upload to GitHub.
+Put both files in the main project folder, next to the Python files. The
+code won't find them anywhere else, including the `data/` folder. They
+aren't in this repository because `credits.csv` is too large for GitHub.
 
 ## Requirements
 
-We used Python 3.13. You also need these libraries:
+We used Python 3.13 and these libraries:
 
 - pandas
+- numpy
 - matplotlib
 - seaborn
 - scikit-learn
 
-You can install them with:
+Install them with:
 
 ```
-pip install pandas matplotlib seaborn scikit-learn
+python -m pip install pandas numpy matplotlib seaborn scikit-learn
 ```
+
+All the commands in this README use `python`. If that doesn't work on
+your computer, try `python3` instead.
 
 ## Files
 
+Analysis:
+
 - `movie_eda.py`: Cleans the budget, revenue, runtime, and release date
-  data and prints summary statistics. Makes a scatter plot of budget vs.
-  revenue and a bar chart of average revenue by release month.
-- `runtime_vs_revenue.py`: Compares runtime and revenue. Prints summary
-  statistics and makes a scatter plot of runtime vs. revenue.
-- `release_year_vs_revenue.py`: Makes a line graph of median revenue for
-  each release year.
-- `cast_analysis.py`: Uses `credits.csv` to find the lead actor of each
-  movie and the average revenue of that actor's earlier movies. Prints
-  the correlation between past and current revenue and makes a scatter
-  plot comparing them.
-- `machine_learning.py`: Trains the baseline, linear regression, and
-  decision tree models to predict revenue. It uses budget, runtime,
-  release month, release year, and the lead actor's past revenue. The
-  models are trained on the oldest 80% of movies and tested on the newest
-  20%. Prints the mean absolute error and R-squared for each model and
-  makes a feature importance chart for the decision tree. This file uses
-  functions from `cast_analysis.py`.
-- `movie_eda_test.py`: Tests the `get_month` function in `movie_eda.py`.
-- `runtime_vs_revenue_test.py`: Tests that the cleaned data in
+  data and prints counts and summary statistics. Makes a budget vs.
+  revenue scatter plot and a bar chart of average revenue by release
+  month.
+- `eda.py`: Makes four graphs from the cleaned data: budget vs. revenue,
+  runtime vs. revenue, median revenue by release season, and revenue for
+  the five most common genres.
+- `runtime_vs_revenue.py`: Prints revenue and runtime statistics and
+  makes a runtime vs. revenue scatter plot.
+- `release_year_vs_revenue.py`: Makes a line graph of median revenue by
+  release year.
+- `cast_analysis.py`: Finds each movie's lead actor from `credits.csv`
+  and the average revenue of that actor's earlier lead roles. Prints the
+  correlation between past and current revenue and makes a scatter plot.
+- `machine_learning.py`: Trains a median baseline, linear regression, and
+  a decision tree to predict revenue from budget, runtime, release month,
+  release year, and the lead actor's past revenue. The models train on
+  the oldest 80% of movies and are tested on the newest 20%. Prints the
+  mean absolute error and R-squared for each model and makes a feature
+  importance chart.
+
+Tests:
+
+- `movie_eda_test.py`: Tests `get_month` in `movie_eda.py`.
+- `runtime_vs_revenue_test.py`: Checks that the data loaded by
   `runtime_vs_revenue.py` has no missing or zero runtimes or revenues.
-- `release_year_vs_revenue_test.py`: Tests the release year graph
-  function in `release_year_vs_revenue.py` on a small sample of data.
-- `graphs/`: Saved copies of the graphs our code makes.
+- `release_year_vs_revenue_test.py`: Runs the release year graph function
+  on a small made-up dataset.
+- `cast_analysis_test.py`: Tests that `cast_analysis.py` picks the right
+  lead actor and calculates past revenue correctly, including movies
+  released on the same day.
+- `machine_learning_test.py`: Checks that the data prepared for the
+  models has no missing or invalid values, and that the decision tree
+  trains correctly on a small made-up dataset.
+
+Other:
+
+- `graphs/`: Saved copies of our graphs.
 
 ## How to Run
 
-1. Download this repository. You can click the green Code button on
-   GitHub and choose Download ZIP, or run:
+1. Download this repository. Click the green Code button on GitHub and
+   choose Download ZIP, or run:
 
    ```
    git clone https://github.com/sayamehta05/CSE-163-Project---Factors-that-contribute-to-movie-success.git
    ```
 
-2. Download the dataset from the Kaggle link above and put
-   `movies_metadata.csv` and `credits.csv` in the main project folder.
-3. Install the libraries listed under Requirements.
-4. Open a terminal in the main project folder and run each script:
+2. Download the dataset from Kaggle and put `movies_metadata.csv` and
+   `credits.csv` in the main project folder.
+
+3. Install the libraries:
+
+   ```
+   python -m pip install pandas numpy matplotlib seaborn scikit-learn
+   ```
+
+4. Open a terminal in the main project folder and run each file:
 
    ```
    python movie_eda.py
+   python eda.py
    python runtime_vs_revenue.py
    python release_year_vs_revenue.py
    python cast_analysis.py
    python machine_learning.py
    ```
 
-`runtime_vs_revenue.py` and `release_year_vs_revenue.py` open the graph
-in a new window. Close the window to let the script finish.
+`eda.py`, `runtime_vs_revenue.py`, and `release_year_vs_revenue.py` open
+each graph in a window. Close the window to keep the script going.
+`eda.py` opens four windows, one at a time.
 
-`cast_analysis.py` and `machine_learning.py` take longer to run because
-`credits.csv` is a large file.
+`cast_analysis.py` and `machine_learning.py` take longer because
+`credits.csv` is large.
 
 ## Testing
 
-From the main project folder, run:
+Make sure the CSV files are in the main project folder, then run:
 
 ```
 python movie_eda_test.py
 python runtime_vs_revenue_test.py
 python release_year_vs_revenue_test.py
+python cast_analysis_test.py
+python machine_learning_test.py
 ```
 
 Each file prints a message when its tests pass. If a test fails, Python
 shows an `AssertionError`.
 
-`runtime_vs_revenue_test.py` loads `movies_metadata.csv`, so the dataset
-needs to be in the main project folder first. The other two test files
-don't need the dataset. `release_year_vs_revenue_test.py` also opens a
-graph window, so close it to finish the test.
+`runtime_vs_revenue_test.py` needs `movies_metadata.csv`, and
+`machine_learning_test.py` needs both CSV files. The other three don't
+use the dataset. `release_year_vs_revenue_test.py` opens a graph window,
+so close it to finish the test. `machine_learning_test.py` also prints
+the model scores for its small test dataset.
 
 ## Outputs
 
-Each script saves its graphs as PNG files in the folder you run it from.
-Copies of our graphs are in the `graphs/` folder.
+Each script saves its graphs as PNG files in the main project folder.
 
-- `movie_eda.py`: `budget_vs_revenue.png` and
-  `release_date_vs_revenue.png`
+- `movie_eda.py`: `budget_vs_revenue.png`, `release_date_vs_revenue.png`
+- `eda.py`: `budget_revenue.png`, `runtime_revenue.png`,
+  `season_revenue.png`, `genre_revenue.png`
 - `runtime_vs_revenue.py`: `runtime_revenue.png`
 - `release_year_vs_revenue.py`: `release_date_revenue.png`
 - `cast_analysis.py`: `cast_revenue.png`
-- `machine_learning.py`: `feature_importance.png`, plus the mean absolute
-  error and R-squared for each model printed in the terminal
+- `machine_learning.py`: `feature_importance.png`
 
-The scripts also print summary statistics in the terminal, like row
-counts, averages, and correlations.
+`eda.py` and `runtime_vs_revenue.py` both save `runtime_revenue.png`, so
+whichever one you run last replaces the other's file.
+
+The scripts also print statistics in the terminal, and
+`machine_learning.py` prints each model's mean absolute error and
+R-squared.
