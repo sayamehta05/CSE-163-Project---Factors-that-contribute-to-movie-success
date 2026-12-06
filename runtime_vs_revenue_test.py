@@ -1,5 +1,3 @@
-
-import pandas as pd
 import runtime_vs_revenue
 
 
